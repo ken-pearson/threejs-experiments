@@ -1,81 +1,39 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Three.js Experiments</title>
-    <style>
-      html,
-      body {
-        width: 100%;
-        height: 100%;
-        margin: 0;
-        overflow: hidden;
-        background: #090b12;
-      }
-
-      canvas {
-        display: block;
-      }
-    </style>
-  </head>
-  <body>
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://cdn.jsdelivr.net/npm/three@0.183.1/build/three.module.js"
-        }
-      }
-    </script>
-    <script type="module">
-      import * as THREE from "three";
-
-      const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x090b12);
-
-      const camera = new THREE.PerspectiveCamera(
-        50,
-        window.innerWidth / window.innerHeight,
-        0.1,
-        100
-      );
-      camera.position.set(0, 1, 5);
-
-      const renderer = new THREE.WebGLRenderer({ antialias: true });
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      document.body.appendChild(renderer.domElement);
-
-      const geometry = new THREE.TorusKnotGeometry(1, 0.32, 160, 24);
-      const material = new THREE.MeshStandardMaterial({
-        color: 0x7c8cff,
-        metalness: 0.25,
-        roughness: 0.35
-      });
-      const knot = new THREE.Mesh(geometry, material);
-      scene.add(knot);
-
-      scene.add(new THREE.HemisphereLight(0xdde5ff, 0x16161d, 2));
-
-      const keyLight = new THREE.DirectionalLight(0xffffff, 4);
-      keyLight.position.set(3, 4, 5);
-      scene.add(keyLight);
-
-      function resize() {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-      }
-
-      window.addEventListener("resize", resize);
-
-      function animate() {
-        knot.rotation.x += 0.006;
-        knot.rotation.y += 0.008;
-        renderer.render(scene, camera);
-      }
-
-      renderer.setAnimationLoop(animate);
-    </script>
-  </body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dusk Hoops | Free Throws</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; overflow:hidden; background:#211d49; color:white; font: bold 14px Arial,sans-serif; user-select:none }
+  canvas { display:block; touch-action:none; cursor:grab }
+  canvas:active { cursor:grabbing }
+  header, footer, #result { position:fixed; pointer-events:none }
+  header { inset:4vh 4vw auto; display:flex; align-items:center; gap:2vw; text-shadow:0 2px 10px #25173c55 }
+  h1 { margin:0 auto 0 0; font:italic 1000 clamp(18px,2.5vw,42px)/.92 Arial,sans-serif; letter-spacing:-.06em }
+  em { color:#ffae64 }
+  header div { text-align:center; font-size:clamp(20px,2.2vw,34px); font-variant-numeric:tabular-nums }
+  small { display:block; font-size:10px; letter-spacing:.15em; color:#eee1ff }
+  button { pointer-events:auto; color:white; border:1px solid #ffffff55; border-radius:50%; background:#211d4933; width:40px; height:40px; cursor:pointer; font-size:24px }
+  button:hover { background:#ffffff30 }
+  footer, #result { left:50%; transform:translateX(-50%); text-align:center; white-space:nowrap }
+  footer { bottom:3vh; padding:10px 20px; border-radius:24px; background:#10152eee; font-size:clamp(12px,1.8vh,17px) }
+  #result { top:17%; font:bold italic 4vh Arial; text-shadow:0 2px 8px #241839 }
+  #meter { width:min(65vw,310px); height:10px; border-radius:6px; background:linear-gradient(90deg,#ffae64 64%,#67ffbc 64% 72%,#ff715f 72%); position:relative }
+  #marker { position:absolute; top:-4px; height:18px; width:4px; border-radius:4px; background:white; box-shadow:0 0 4px black }
+  @media(max-width:540px) { em {display:block} small {font-size:8px} header {gap:4vw} }
+</style>
+<header>
+  <h1>DUSK <em>HOOPS</em></h1>
+  <div><span id="made">0</span><small>MADE</small></div>
+  <div><span id="shots">0</span><small>SHOTS</small></div>
+  <div><span id="streak">0</span><small>STREAK</small></div>
+  <button aria-label="Reset scores" title="Reset scores">&#8635;</button>
+</header>
+<div id="result" role="status">Loading court...</div>
+<footer>
+  <span id="hint">Drag up to aim &middot; Release to shoot</span>
+  <div id="meter" hidden><div id="marker"></div></div>
+</footer>
+<script type="module" src="game.js"></script>
 </html>

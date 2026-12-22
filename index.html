@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Game Library | Three.js Experiments</title>
+<title>Library | Three.js Experiments</title>
 <style>
   * { box-sizing:border-box }
   body { margin:0; min-height:100vh; color:#f6f5ff; background:radial-gradient(ellipse at 85% 0%,#252042,transparent 65%),#0e101b; font:16px system-ui,sans-serif }
@@ -16,6 +16,8 @@
   a:hover, a:focus-visible { border-color:#6bffce; box-shadow:0 8px 32px #0004 }
   .cover { aspect-ratio:16/9; display:grid; place-items:center; background:#72d9ec url(beach.svg) center / 100% 100% no-repeat }
   .cover svg { width:28%; transform:rotate(-25deg); filter:drop-shadow(3px 6px #15243844) }
+  .cover.room { background:radial-gradient(circle at 72% 28%,#8f5bff,transparent 55%),radial-gradient(circle at 18% 85%,#ff4fa3b0,transparent 50%),#171a2c }
+  .cover.room svg { transform:none; fill:#f6f5ff }
   .details { padding:20px }
   small { color:#6bffce; font:bold 12px monospace; letter-spacing:.1em; text-transform:uppercase }
   h2 { font-size:26px; letter-spacing:-.04em; margin:6px 0 }
@@ -32,7 +34,7 @@
   </div>
 </header>
 <main>
-  <h1>Game Library</h1>
+  <h1>Library</h1>
   <ul>
     <li>
       <a href="./swish-beach/" aria-label="Play Swish Beach">
@@ -47,6 +49,22 @@
           <h2>Swish Beach</h2>
           <p>Sink free throws at Venice Beach.</p>
           <strong>&#9654; &nbsp; Play</strong>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a href="./stream-room/" aria-label="Open Stream Room">
+        <div class="cover room">
+          <svg viewBox="0 0 100 60" aria-hidden="true">
+            <rect x="6" y="8" width="60" height="44" rx="9"/>
+            <path d="M70 24 94 10v40L70 36z"/>
+          </svg>
+        </div>
+        <div class="details">
+          <small>Tool &middot; Multi-camera</small>
+          <h2>Stream Room</h2>
+          <p>Place virtual cameras and lights in a streamer's studio.</p>
+          <strong>&#9654; &nbsp; Open</strong>
         </div>
       </a>
     </li>

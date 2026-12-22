@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stream Room | Virtual Camera Studio</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; height:100vh; display:grid; grid-template-columns:minmax(0,1fr) 300px; color:#f6f5ff; background:#0e101b; font:14px system-ui,sans-serif }
+  main { display:flex; flex-direction:column; min-width:0; min-height:0 }
+  nav { display:flex; align-items:center; gap:16px; padding:10px 12px; border-bottom:1px solid #ffffff1c }
+  .row { display:flex; flex-wrap:wrap; gap:6px }
+  #fps { margin-left:auto; color:#a9abc4; font:12px monospace }
+  #viewport { position:relative; flex:1; min-height:0; overflow:hidden }
+  #viewport canvas { position:absolute; inset:0; width:100%; height:100%; cursor:grab }
+  #viewport p { position:absolute; left:12px; bottom:10px; margin:0; padding:5px 10px; border-radius:14px; background:#0e101bcc; color:#c0c1d6; font-size:12px; pointer-events:none }
+  #feeds { display:flex; gap:10px; margin:0; padding:10px; list-style:none; overflow-x:auto; border-top:1px solid #ffffff1c }
+  #feeds li { flex:1 1 0; min-width:130px; max-width:240px; padding:4px; border:2px solid transparent; border-radius:10px; cursor:pointer }
+  #feeds li.selected { border-color:var(--c); background:#1b1d2d }
+  #feeds canvas { display:block; width:100%; aspect-ratio:16/9; border-radius:5px; background:#000 }
+  #feeds span { display:flex; align-items:center; gap:6px; padding:6px 2px 2px; font-size:12px; white-space:nowrap; overflow:hidden }
+  #feeds i { flex:none; width:9px; height:9px; border-radius:50%; background:var(--c) }
+  .multiview #viewport, .multiview #tools { display:none }
+  .multiview #feeds { flex:1; display:grid; place-content:center; overflow:auto; border:0 }
+  .multiview #feeds li { min-width:0; max-width:none }
+  aside { padding:18px; overflow-y:auto; background:#151726; border-left:1px solid #ffffff1c }
+  aside a { color:#6bffce; text-decoration:none; font-size:13px }
+  h1 { font-size:26px; letter-spacing:-.04em; margin:10px 0 4px }
+  aside p { margin:0; color:#a9abc4; font-size:13px }
+  h2 { margin:24px 0 10px; color:#6bffce; font:bold 12px monospace; letter-spacing:.1em; text-transform:uppercase }
+  label { display:grid; grid-template-columns:1fr auto; gap:5px 8px; margin-bottom:11px; color:#c0c1d6; font-size:13px }
+  label input, label select { grid-column:1/-1; width:100% }
+  output { font-variant-numeric:tabular-nums }
+  input[type=range] { margin:0; accent-color:#6bffce }
+  input[type=color] { height:30px; padding:2px; border:1px solid #3a3d55; border-radius:8px; background:#23263a }
+  button, select, input[type=text] { font:inherit; color:inherit; padding:7px 10px; border:1px solid #3a3d55; border-radius:8px; background:#23263a }
+  button { cursor:pointer }
+  button:hover:not(:disabled) { border-color:#6bffce }
+  button:disabled { opacity:.4; cursor:default }
+  button[aria-pressed=true] { background:#6bffce; border-color:#6bffce; color:#101322 }
+  #presets { margin-bottom:14px }
+  @media (max-width:760px) {
+    body { height:auto; grid-template-columns:minmax(0,1fr) }
+    main { height:70vh }
+    aside { border-left:0 }
+  }
+</style>
+<script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.183.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.183.1/examples/jsm/"
+    }
+  }
+</script>
+<main id="stage">
+  <nav>
+    <div class="row" role="group" aria-label="View">
+      <button data-view="room" aria-pressed="true">Room</button>
+      <button data-view="multiview" aria-pressed="false">Multiview</button>
+    </div>
+    <div class="row" id="tools" role="group" aria-label="Camera tool">
+      <button data-mode="translate" aria-pressed="true" title="Shortcut: W">Move</button>
+      <button data-mode="rotate" aria-pressed="false" title="Shortcut: E">Rotate</button>
+    </div>
+    <output id="fps"></output>
+  </nav>
+  <div id="viewport">
+    <canvas id="room"></canvas>
+    <p>Drag to orbit &middot; Scroll to zoom &middot; Click a camera to select it</p>
+  </div>
+  <ul id="feeds"></ul>
+</main>
+<aside>
+  <a href="../">&larr; Library</a>
+  <h1>Stream Room</h1>
+  <p>A virtual creator studio for testing multi-camera setups.</p>
+
+  <h2>Camera</h2>
+  <label>Name <input id="name" type="text" maxlength="24"></label>
+  <label>Lens <output></output><input id="lens" type="range" min="12" max="135" step="1"></label>
+  <label>Exposure <output></output><input id="ev" type="range" min="-2" max="2" step="0.1"></label>
+  <div class="row">
+    <button id="aim">Aim at streamer</button>
+    <button id="remove">Delete</button>
+    <button id="add">+ Add camera</button>
+  </div>
+
+  <h2>Lighting</h2>
+  <div class="row" id="presets"></div>
+  <label>Daylight <output></output><input type="range" data-light="day" min="0" max="1" step="0.01"></label>
+  <label>Room light <output></output><input type="range" data-light="room" min="0" max="1" step="0.01"></label>
+  <label>Key light <output></output><input type="range" data-light="key" min="0" max="1" step="0.01"></label>
+  <label>Key warmth <output></output><input type="range" data-light="warmth" min="2700" max="6500" step="100"></label>
+  <label>Fill light <output></output><input type="range" data-light="fill" min="0" max="1" step="0.01"></label>
+  <label>RGB glow <output></output><input type="range" data-light="rgb" min="0" max="1" step="0.01"></label>
+  <label>RGB color <input type="color" data-light="color"></label>
+
+  <h2>Output</h2>
+  <label>Resolution
+    <select id="res">
+      <option value="360">640 &times; 360</option>
+      <option value="720">1280 &times; 720</option>
+      <option value="1080">1920 &times; 1080</option>
+    </select>
+  </label>
+  <label>Frame rate
+    <select id="rate">
+      <option value="30">30 fps</option>
+      <option value="60">60 fps</option>
+    </select>
+  </label>
+  <button id="reset">Reset studio</button>
+</aside>
+<script type="module" src="app.js"></script>
+</html>

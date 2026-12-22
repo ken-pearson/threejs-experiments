@@ -2,30 +2,54 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Three.js Experiments | Game Menu</title>
+<title>Game Library | Three.js Experiments</title>
 <style>
   * { box-sizing:border-box }
-  body { margin:0; color:#112c49; background:#ffdc98 url(beach.svg) center / 100% 100% no-repeat; font:bold 16px Arial,sans-serif }
-  main { min-height:100svh; display:grid; justify-items:center; align-content:center; text-align:center; padding:32px 12px }
-  h1 { font-size:clamp(11px,1.5vw,16px); letter-spacing:.22em; text-transform:uppercase; margin:0 0 4vh }
-  article { background:#fff5d7; border:4px solid; border-radius:28px; padding:clamp(22px,4vmin,50px); box-shadow:8px 9px #112c49; width:min(90vw,480px) }
-  svg { width:clamp(70px,14vmin,128px); transform:rotate(-25deg) }
-  h2 { font:italic 1000 clamp(46px, min(16vw,11vh),92px)/.83 Arial,sans-serif; letter-spacing:-.07em; margin:12px 0 24px; transform:rotate(-5deg); text-shadow:3px 3px #ffc152 }
-  span { display:block; color:#ed4363; text-shadow:3px 3px #112c49 }
-  p { font-size:clamp(13px,2vmin,17px) }
-  a { display:block; background:#112c49; color:#fff5d7; text-decoration:none; border-radius:40px; padding:16px; margin-top:24px; text-transform:uppercase; letter-spacing:.08em }
-  a:hover, a:focus-visible { background:#00746f }
+  body { margin:0; min-height:100vh; color:#f6f5ff; background:radial-gradient(ellipse at 85% 0%,#252042,transparent 65%),#0e101b; font:16px system-ui,sans-serif }
+  header { border-bottom:1px solid #ffffff1c; background:#0e101baa }
+  header div, main { width:min(90%,1120px); margin:auto }
+  header div { display:flex; align-items:center; gap:12px; padding:22px 0; font-weight:750; letter-spacing:-.03em }
+  header svg { width:32px; fill:#6bffce }
+  h1 { font-size:clamp(36px,6vw,64px); letter-spacing:-.055em; margin:clamp(36px,7vh,80px) 0 30px }
+  ul { list-style:none; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:24px }
+  a { display:block; border:1px solid #36374c; border-radius:20px; background:#1b1d2d; color:inherit; text-decoration:none; overflow:hidden }
+  a:hover, a:focus-visible { border-color:#6bffce; box-shadow:0 8px 32px #0004 }
+  .cover { aspect-ratio:16/9; display:grid; place-items:center; background:#72d9ec url(beach.svg) center / 100% 100% no-repeat }
+  .cover svg { width:28%; transform:rotate(-25deg); filter:drop-shadow(3px 6px #15243844) }
+  .details { padding:20px }
+  small { color:#6bffce; font:bold 12px monospace; letter-spacing:.1em; text-transform:uppercase }
+  h2 { font-size:26px; letter-spacing:-.04em; margin:6px 0 }
+  p { color:#c0c1d6; font-size:15px; margin:0 0 22px }
+  strong { display:block; text-align:center; padding:12px; border-radius:10px; background:#6bffce; color:#101322 }
+  a:hover strong { background:#adffe5 }
 </style>
-<main>
-  <h1>Three.js Experiments</h1>
-  <article>
-    <svg viewBox="0 0 100 100" aria-hidden="true" stroke="#112c49" stroke-width="5">
-      <circle cx="50" cy="50" r="46" fill="#ff853e"/>
-      <path fill="none" d="M4 50h92M50 4v92M20 15q38 35 0 70M80 15q-38 35 0 70"/>
+<header>
+  <div>
+    <svg viewBox="0 0 11 8" aria-hidden="true">
+      <path fill-rule="evenodd" d="M2 0h1v1H2zm6 0h1v1H8zM3 1h1v1h3V1h1v1h1v1h1v1h1v3h-1V5H9v2H2V5H1v2H0V4h1V3h1V2h1zM3 4v1h1V4zm4 0v1h1V4zM2 7v1H1V7zm7 0h1v1H9z"/>
     </svg>
-    <h2>SWISH <span>BEACH</span></h2>
-    <p>Free throws at Venice Beach</p>
-    <a href="./swish-beach/">Play Swish Beach &rarr;</a>
-  </article>
+    Three.js Experiments
+  </div>
+</header>
+<main>
+  <h1>Game Library</h1>
+  <ul>
+    <li>
+      <a href="./swish-beach/" aria-label="Play Swish Beach">
+        <div class="cover">
+          <svg viewBox="0 0 100 100" aria-hidden="true" stroke="#112c49" stroke-width="5">
+            <circle cx="50" cy="50" r="46" fill="#ff853e"/>
+            <path fill="none" d="M4 50h92M50 4v92M20 15q38 35 0 70M80 15q-38 35 0 70"/>
+          </svg>
+        </div>
+        <div class="details">
+          <small>Sports &middot; Single player</small>
+          <h2>Swish Beach</h2>
+          <p>Sink free throws at Venice Beach.</p>
+          <strong>&#9654; &nbsp; Play</strong>
+        </div>
+      </a>
+    </li>
+  </ul>
 </main>
 </html>

@@ -4,7 +4,7 @@ const scene = new T.Scene();
 const camera = new T.PerspectiveCamera(54, 1, 0.01, 100);
 camera.position.set(0, 1.65, 6);
 camera.rotation.x = 0.08;
-const renderer = new T.WebGLRenderer({ antialias: true });
+const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 const canvas = renderer.domElement;
 document.body.append(canvas);
@@ -22,43 +22,8 @@ function texture(w, h, draw) {
   return map;
 }
 
-function skyline(c) {
-  const sky = c.createLinearGradient(0, 0, 0, 690);
-  ["#302856", "#795396", "#ef8291", "#ffbe78"].forEach((color, i) =>
-    sky.addColorStop(i / 3, color));
-  c.fillStyle = sky;
-  c.fillRect(0, 0, 2048, 1200);
-  c.fillStyle = "#fff9";
-  for (let i = 0; i < 130; i++) c.fillRect(Math.random()*2048, Math.random()*360, 2, 2);
-  c.shadowBlur = 90;
-  c.shadowColor = "#fff084";
-  c.fillStyle = "#ffe3a0";
-  c.beginPath();
-  c.arc(672, 525, 78, 0, 2*pi);
-  c.fill();
-  c.shadowBlur = 0;
-  for (let layer = 0; layer < 3; layer++) {
-    for (let x = 0; x < 2048;) {
-      const w = 42 + Math.random()*80;
-      const y = 480 + layer*90 + Math.random()*190;
-      c.fillStyle = ["#ad607b", "#654674", "#292948"][layer];
-      c.fillRect(x, y, w, 1200-y);
-      c.fillRect(x+w/4, y-15, w/2, 16);
-      if (Math.random() < .3) c.fillRect(x+w/2, y-57, 3, 50);
-      c.fillStyle = ["#ffc48b88","#ffac84aa","#ffd299"][layer];
-      for (let a = x+7; a < x+w-7; a += 13)
-        for (let b = y+10; b < 920; b += 18)
-          if (Math.random() < .28) c.fillRect(a,b,5,8);
-      x += w+2;
-    }
-  }
-}
-scene.background = texture(2048, 1200, skyline);
 function resize() {
   camera.aspect = innerWidth / innerHeight;
-  const crop = Math.min(1, camera.aspect * 1200 / 2048);
-  scene.background.repeat.x = crop;
-  scene.background.offset.x = (1-crop) * .33;
   camera.fov = T.MathUtils.radToDeg(2*Math.atan(Math.max(.51, .235/camera.aspect)));
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
@@ -77,9 +42,9 @@ const box = (w,h,d,color,x,y,z) => mesh(new T.BoxGeometry(w,h,d),flat(color),x,y
 const court = texture(2048, 2048, c => {
   c.scale(128,128);
   c.translate(8,1.6);
-  c.fillStyle = "#24637b";
+  c.fillStyle = "#139fa5";
   c.fillRect(-8,-1.6,16,16);
-  c.fillStyle = "#ce5860";
+  c.fillStyle = "#f35a68";
   c.fillRect(-1.8,-1.2,3.6,5.4);
   c.strokeStyle = "#ffe6cf";
   c.lineWidth = .046;
@@ -94,7 +59,7 @@ const court = texture(2048, 2048, c => {
     for (let i=0; i<4; i++) c.fillRect(side*1.8,.4+i*.86,side*.22,.06);
   const shade = c.createLinearGradient(0,0,0,6);
   shade.addColorStop(0,"#ffb27644");
-  shade.addColorStop(1,"#10163b99");
+  shade.addColorStop(1,"#11265455");
   c.fillStyle = shade;
   c.fillRect(-8,-1.6,16,16);
 });
@@ -103,22 +68,15 @@ mesh(new T.PlaneGeometry(16,16),new T.MeshBasicMaterial({map:court}),0,0,6.4).ro
 
 const steel = 0x21213c;
 const fence = texture(64,64,c => {
-  c.strokeStyle = "#26234288";
+  c.strokeStyle = "#12355255";
   c.lineWidth = 3;
   c.moveTo(0,0); c.lineTo(64,64); c.moveTo(64,0); c.lineTo(0,64); c.stroke();
 });
 fence.wrapS = fence.wrapT = T.RepeatWrapping;
 fence.repeat.set(100,12);
-mesh(new T.PlaneGeometry(20,2.4),new T.MeshBasicMaterial({map:fence,transparent:true}),0,1.2,-1.6);
-for (let i=-4;i<=4;i++) box(.06,2.45,.06,steel,i*2.4,1.22,-1.6);
-box(20,.055,.055,steel,0,2.4,-1.6);
-for (const side of [-1,1]) {
-  const x = side*4.5;
-  box(.09,5,.09,steel,x,2.5,-1.5);
-  box(1.22,.48,.16,steel,x,5,-1.5);
-  for (let i=-2;i<=2;i++) for (const y of [4.9,5.1])
-    box(.17,.15,.02,0xfff2cf,x+i*.23,y,-1.41);
-}
+mesh(new T.PlaneGeometry(20,1),new T.MeshBasicMaterial({map:fence,transparent:true}),0,.5,-1.6);
+for (let i=-4;i<=4;i++) box(.04,1,.04,steel,i*2.4,.5,-1.6);
+box(20,.035,.035,steel,0,1,-1.6);
 
 const height = 3.05, rim = .24, radius = .12, board = -.4;
 box(.18,3.5,.18,steel,0,1.75,-1.36);

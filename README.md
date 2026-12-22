@@ -1,6 +1,6 @@
 # Three.js Experiments
 
-[Play Dusk Hoops](https://ken-pearson.github.io/threejs-experiments/) — a Three.js free throw game.
+[Game menu](https://ken-pearson.github.io/threejs-experiments/) | [Play Swish Beach](https://ken-pearson.github.io/threejs-experiments/swish-beach/) — a Venice Beach free throw game.
 
 Press anywhere on the court, drag up to set power and sideways to aim, then release. Follow the dotted arc and aim for the green zone. Reset clears your stats.
 

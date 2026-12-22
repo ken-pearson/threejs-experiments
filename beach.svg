@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#34bce5"/><stop offset=".65" stop-color="#9fe9ee"/><stop offset="1" stop-color="#fff1c7"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#1676b9"/><stop offset="1" stop-color="#38d8c9"/>
+    </linearGradient>
+    <path id="frond" d="M0 0Q84-93 171 4L144-7 152 5 122-12 130 1 106-13 112 1 87-12 93 1 68-9 73 3 49-6 52 5Z"/>
+    <g id="palm">
+      <path fill="#283550" d="M-78 470Q-10 240-6 0H6Q9 275-46 470Z"/>
+      <path fill="#895555" d="M-60 470Q-1 237 1 0H6Q9 275-46 470Z"/>
+      <g fill="#104656">
+        <use href="#frond" transform="rotate(54)"/><use href="#frond" transform="rotate(21)"/>
+        <use href="#frond" transform="scale(-1 1) rotate(47)"/><use href="#frond" transform="scale(-1 1) rotate(12)"/>
+      </g>
+      <g fill="#087669">
+        <use href="#frond" transform="rotate(-15)"/><use href="#frond" transform="rotate(-52) scale(.85)"/>
+        <use href="#frond" transform="scale(-1 1) rotate(-25)"/><use href="#frond" transform="scale(-1 1) rotate(-70) scale(.75)"/>
+      </g>
+    </g>
+    <pattern id="foam" width="340" height="46" patternUnits="userSpaceOnUse">
+      <path stroke="#ffffeb" opacity=".68" stroke-width="3" d="M12 10h64m8 0h11m72 19h109m22 8h30M98 39h24"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="56%" fill="url(#sky)"/>
+  <circle cx="31%" cy="32%" r="8%" fill="#fff5a6"/>
+  <svg width="100%" height="100%" viewBox="0 0 1600 900" preserveAspectRatio="none">
+    <path fill="#fff9e4" opacity=".85" d="M0 342h505l-150-12-39-18-47 5-53-26-69 32-147 3ZM1070 245h530v-28l-84-19-58 10-41-29-80 39-59-3-45 18Z"/>
+    <path fill="#659fba" d="M0 418l94-18 65 44 59-6 48 29 172 37H0ZM1600 396l-134 23-63 39-52-4-90 37-145 13h484Z"/>
+    <path fill="none" stroke="#254663" stroke-width="4" d="M920 235q16-5 32 9 6-15 26-18m37 41q14-7 27 5 7-12 21-12M413 205q10-4 20 6 4-10 15-12"/>
+  </svg>
+  <rect y="56%" width="100%" height="12%" fill="url(#sea)"/>
+  <rect y="56%" width="100%" height="12%" fill="url(#foam)"/>
+  <rect y="67%" width="100%" height="33%" fill="#ffdc98"/>
+  <rect y="66.6%" width="100%" height=".8%" fill="#fff8dc"/>
+  <svg x="63%" y="45%" width="19%" height="27%" viewBox="0 0 230 210" preserveAspectRatio="xMidYMax meet">
+    <path stroke="#215277" stroke-width="9" d="M60 120l-16 85m85-85 17 85m-75-80 136 80"/>
+    <path fill="#f9ffff" d="M35 45h110v85H35z"/>
+    <path fill="#40b9d0" d="M35 77h110v53H35z"/>
+    <path fill="#1f405e" d="M42 53h64v21H42zm70 0h24v21h-24zM16 121h151v10H16z"/>
+    <path fill="#ff5164" d="M15 48l12-16h122l17 16zm110-16V0l41 11-37 6v15z"/>
+    <text x="90" y="107" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="19" fill="white">VENICE</text>
+  </svg>
+  <svg x="-8%" width="39%" height="74%" viewBox="-180 -170 360 640" preserveAspectRatio="xMidYMax meet"><use href="#palm"/></svg>
+  <svg x="12%" y="24%" width="21%" height="49%" viewBox="-180 -170 360 640" preserveAspectRatio="xMidYMax meet"><use href="#palm" transform="scale(-1 1)"/></svg>
+  <svg x="71%" width="40%" height="76%" viewBox="-180 -170 360 640" preserveAspectRatio="xMidYMax meet"><use href="#palm" transform="scale(-1 1)"/></svg>
+</svg>

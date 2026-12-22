@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swish Beach | Free Throws</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; overflow:hidden; background:#58cddd url(../beach.svg) center / 100% 100% no-repeat; color:#122b46; font: bold 14px Arial,sans-serif; user-select:none }
+  canvas { display:block; touch-action:none; cursor:grab }
+  canvas:active { cursor:grabbing }
+  header, footer, #result { position:fixed; pointer-events:none }
+  header { inset:3vh 3vw auto; display:flex; align-items:center; gap:2vw }
+  a { pointer-events:auto; text-decoration:none; color:inherit; background:#fff4cb; padding:9px 13px; border-radius:20px; box-shadow:0 3px #142a47 }
+  h1 { margin:0 auto 0 0; font:italic 1000 clamp(18px,2.5vw,42px)/.92 Arial,sans-serif; letter-spacing:-.06em }
+  em { color:#fff4cb; text-shadow:2px 2px #ee4966,4px 4px #122b46 }
+  header div { text-align:center; font-size:clamp(20px,2.2vw,34px); font-variant-numeric:tabular-nums }
+  small { display:block; font-size:10px; letter-spacing:.15em }
+  button { pointer-events:auto; color:white; border:1px solid #ffffff55; border-radius:50%; background:#211d4933; width:40px; height:40px; cursor:pointer; font-size:24px }
+  button:hover { background:#ffffff30 }
+  footer, #result { left:50%; transform:translateX(-50%); text-align:center; white-space:nowrap; color:white }
+  footer { bottom:3vh; padding:10px 20px; border-radius:24px; background:#10152eee; font-size:clamp(12px,1.8vh,17px) }
+  #result { top:17%; font:bold italic 4vh Arial; text-shadow:0 2px 8px #241839 }
+  #meter { width:min(65vw,310px); height:10px; border-radius:6px; background:linear-gradient(90deg,#ffae64 64%,#67ffbc 64% 72%,#ff715f 72%); position:relative }
+  #marker { position:absolute; top:-4px; height:18px; width:4px; border-radius:4px; background:white; box-shadow:0 0 4px black }
+  @media(max-width:540px) { em {display:block} small {font-size:8px} header {gap:2vw} a {padding:7px;font-size:12px} }
+</style>
+<header>
+  <a href="../">Menu</a>
+  <h1>SWISH <em>BEACH</em></h1>
+  <div><span id="made">0</span><small>MADE</small></div>
+  <div><span id="shots">0</span><small>SHOTS</small></div>
+  <div><span id="streak">0</span><small>STREAK</small></div>
+  <button aria-label="Reset scores" title="Reset scores">&#8635;</button>
+</header>
+<div id="result" role="status">Loading court...</div>
+<footer>
+  <span id="hint">Drag up to aim &middot; Release to shoot</span>
+  <div id="meter" hidden><div id="marker"></div></div>
+</footer>
+<script type="module" src="game.js"></script>
+</html>

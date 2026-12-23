@@ -38,6 +38,8 @@ const renderer = new T.WebGLRenderer({ antialias: true, powerPreference: "high-p
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.autoUpdate = false;
 renderer.toneMapping = T.ACESFilmicToneMapping;
+// Reading shader logs back stalls start-up on some drivers, and they only hold warnings here.
+renderer.debug.checkShaderErrors = false;
 renderer.setScissorTest(true);
 const gl = renderer.domElement;
 
@@ -210,6 +212,7 @@ view.addEventListener("pointerup", e => {
 });
 
 const lightInputs = document.querySelectorAll("[data-light]");
+let lightsChanged = 0;
 function applyLights() {
   for (const input of lightInputs) {
     const key = input.dataset.light, value = state.lights[key];
@@ -218,6 +221,7 @@ function applyLights() {
     if (output) output.textContent = key === "warmth" ? `${value} K` : `${Math.round(value * 100)}%`;
   }
   room.setLights(state.lights);
+  lightsChanged = performance.now();
 }
 for (const input of lightInputs) {
   input.oninput = () => {
@@ -311,6 +315,8 @@ renderer.setAnimationLoop(now => {
     renderer.shadowMap.needsUpdate = true;
   }
   showRigs(false);
+  // Reflections are recaptured once the lighting controls have settled.
+  if (room.environmentStale && now - lightsChanged > 200) room.refreshEnvironment(renderer);
   for (const cam of cams) {
     if (now < cam.next - 3) continue;
     cam.next = Math.max(cam.next + interval, now);
